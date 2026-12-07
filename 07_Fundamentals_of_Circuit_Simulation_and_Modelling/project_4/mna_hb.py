@@ -174,6 +174,8 @@ def main():
             ax.set_xticks(np.linspace(0, period, 11))
             ax.ticklabel_format(axis="x", style="sci", scilimits=(0, 0), useMathText=True)
             ax.spines[["top", "right"]].set_visible(False)
+            ax.set_axisbelow(True)
+            ax.grid(visible=True, which="major", color="0.85", linewidth=0.6)
             ax.legend(loc="upper right")
             plt.tight_layout()
             plt.show()
