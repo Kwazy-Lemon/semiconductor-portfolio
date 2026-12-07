@@ -167,11 +167,14 @@ def main():
             import matplotlib.pyplot as plt
 
             _, ax = plt.subplots()
-            ax.plot(time, voltage, color="red", label=f"Voltage at {node}")
-            ax.set(xlabel="Time (s)", ylabel="Voltage (V)", title="Nodal Voltage",
-                   xlim=(0, 1 / frequency))
-            ax.grid(alpha=0.25)
-            ax.legend()
+            period = 1 / frequency
+            ax.plot(time, voltage, color="red", label=f"Voltage at Node {node.removeprefix('n')}")
+            ax.set(xlabel="Time [s]", ylabel="Voltage [V]", title="Nodal Voltage",
+                   xlim=(0, period), ylim=(min(-2.5, voltage.min()), max(1.0, voltage.max())))
+            ax.set_xticks(np.linspace(0, period, 11))
+            ax.ticklabel_format(axis="x", style="sci", scilimits=(0, 0), useMathText=True)
+            ax.spines[["top", "right"]].set_visible(False)
+            ax.legend(loc="upper right")
             plt.tight_layout()
             plt.show()
     except (OSError, ValueError, FloatingPointError, np.linalg.LinAlgError) as error:
