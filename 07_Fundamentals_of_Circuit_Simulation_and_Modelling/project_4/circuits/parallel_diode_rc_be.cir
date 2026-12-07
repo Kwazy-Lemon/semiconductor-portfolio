@@ -1,0 +1,7 @@
+* Deliverable 4 reference using Project 3 Backward Euler
+Iin 0 n1 COS 1e-2 1e3
+D1 n1 0
+R1 n1 0 1k
+C1 n1 0 1u
+.tran 20ms 0.25us
+.end
